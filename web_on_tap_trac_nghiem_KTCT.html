@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập KTCT Mác – Lênin</title>
+<style>
+:root{--pink:#ec78a8;--pink2:#f9dce9;--ink:#493b44;--muted:#897985;--paper:#fffafd;--line:#f0dce6;--green:#239b72;--red:#d95c69;--shadow:0 12px 35px rgba(160,91,124,.10)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff5fa,#f8f4ff);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+header{padding:22px max(20px,calc((100vw - 1100px)/2));background:#fff9fc;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f4a6c7,#d9b8f5);display:grid;place-items:center;color:white;font-size:21px}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:12px}
+.header-right{display:flex;align-items:center;gap:9px}.pill{padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:white;color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 5px;letter-spacing:-.7px}.hero p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:650}.tab.active{background:var(--pink);border-color:var(--pink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.panel,.sidecard{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.panel{padding:clamp(18px,3vw,28px)}.side{display:grid;gap:14px}.sidecard{padding:18px}.sidecard h3{margin:0 0 12px;font-size:14px}.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f6eaf0;color:var(--muted);font-size:13px}.stat:last-child{border:0}.stat strong{color:var(--ink)}
+.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:9px}.progress{height:8px;background:#f8eaf1;border-radius:10px;overflow:hidden}.progress>span{height:100%;display:block;background:linear-gradient(90deg,#f29abd,#c6a3ef);width:0;transition:.25s}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 16px}.number{color:var(--pink);font-weight:750;font-size:13px}.tag{background:#fff1f7;color:#c45d8c;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.question{font-size:19px;font-weight:700;line-height:1.5;margin:0 0 20px}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:.15s}.option:hover{border-color:#e9a2c1;background:#fff9fc}.letter{flex:0 0 28px;height:28px;border-radius:9px;background:#fff0f6;color:#c85d8d;display:grid;place-items:center;font-weight:800;font-size:13px}.option.selected{border:2px solid #d34f8b;background:#f9d5e5;box-shadow:0 0 0 2px #f9d5e577;font-weight:750}.option.selected .letter{background:#d34f8b;color:white}.option.correct{border:2px solid #35a77d;background:#e4f7ee;color:#176d50;font-weight:750}.option.correct .letter{background:#35a77d;color:white}.option.wrong{border:2px solid #df5b68;background:#ffe7e9;color:#a82e3c;font-weight:750}.option.wrong .letter{background:#d94e5d;color:white}.option:disabled{cursor:default}
+.feedback{margin-top:15px;padding:13px 15px;border-radius:13px;font-size:14px;display:none}.feedback.show{display:block}.feedback.good{background:#effaf5;color:#197b59}.feedback.bad{background:#fff2f3;color:#b84755}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.btn{padding:11px 17px;border-radius:12px;font-weight:700;background:#f7eaf1;color:#a14d76}.btn.primary{background:var(--pink);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.light{background:white;border:1px solid var(--line);color:var(--muted)}
+.mode-title{font-weight:750;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.startbox{text-align:center;padding:35px 15px}.startbox .bigicon{font-size:42px;margin-bottom:10px}.startbox h2{margin:0 0 7px}.startbox p{max-width:470px;margin:0 auto 20px;color:var(--muted)}
+.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--pink)}.setting{margin:13px 0}.setting label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.result{text-align:center;padding:22px 10px}.score{font-size:48px;font-weight:850;color:var(--pink);line-height:1.2}.result h2{margin:8px 0}.result p{color:var(--muted)}
+.review-list{display:grid;gap:9px;margin-top:18px}.review-item{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}.review-item b{display:block;margin-bottom:4px}.review-item small{color:var(--muted)}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}.q-list{display:grid;gap:8px;max-height:540px;overflow:auto}.q-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;color:var(--ink)}.q-item:hover{border-color:var(--pink)}.q-item small{display:block;color:var(--muted);margin-top:3px}
+.hidden{display:none!important}footer{text-align:center;color:#a58f9d;font-size:12px;padding:28px 15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:start;flex-direction:column}header{padding:14px 16px}.header-right .pill{display:none}}
+@media(max-width:480px){.side{grid-template-columns:1fr}.question{font-size:17px}.panel{padding:16px}.option{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✿</div><div><b>Góc ôn tập KTCT</b><small>Kinh tế chính trị Mác – Lênin</small></div></div>
+ <div class="header-right"><span class="pill">📚 80 câu trắc nghiệm</span><span class="pill">Năm học 2026–2027</span></div>
+</header>
+<main>
+ <section class="hero"><div><h1>Học một chút, nhớ lâu hơn 🌷</h1><p>Ôn tập theo bộ câu hỏi trong tài liệu bạn đã gửi.</p></div></section>
+ <nav class="tabs">
+  <button class="tab active" data-tab="quiz">Luyện trắc nghiệm</button>
+  <button class="tab" data-tab="study">Học từng câu</button>
+  <button class="tab" data-tab="wrong">Câu làm sai</button>
+  <button class="tab" data-tab="all">Danh sách câu hỏi</button>
+ </nav>
+ <div class="layout">
+  <section class="panel">
+   <div id="quizView">
+    <div id="setup">
+     <div class="startbox"><div class="bigicon">📝</div><h2>Bắt đầu luyện tập</h2><p>Chọn số câu và cách xáo trộn. Hệ thống sẽ chấm điểm sau khi bạn hoàn thành, đồng thời lưu lại câu làm sai trên thiết bị này.</p>
+      <div style="max-width:360px;margin:auto;text-align:left">
+       <div class="setting"><label>Số lượng câu hỏi</label><select id="count" class="field"><option value="10">10 câu</option><option value="20" selected>20 câu</option><option value="40">40 câu</option><option value="80">Tất cả 80 câu</option></select></div>
+       <div class="setting"><label>Thứ tự câu hỏi</label><select id="shuffle" class="field"><option value="yes">Xáo trộn ngẫu nhiên</option><option value="no">Theo thứ tự trong tài liệu</option></select></div>
+       <button class="btn primary" style="width:100%;margin-top:8px" id="start">Bắt đầu làm bài →</button>
+      </div>
+     </div>
+    </div>
+    <div id="quiz" class="hidden">
+     <div class="progress-head"><span id="progressText">Câu 1/20</span><span id="answeredText">Đã trả lời 0</span></div><div class="progress"><span id="progressBar"></span></div>
+     <div class="question-top"><span class="number" id="qNum">CÂU 1</span><span class="tag">TRẮC NGHIỆM</span></div>
+     <h2 class="question" id="qText"></h2><div class="options" id="options"></div>
+     <div class="feedback" id="feedback"></div>
+     <div class="actions"><button class="btn light" id="prev">← Câu trước</button><button class="btn primary" id="next">Câu tiếp theo →</button></div>
+    </div>
+    <div id="result" class="hidden"></div>
+   </div>
+   <div id="studyView" class="hidden">
+    <div class="progress-head"><span id="studyCount">Câu 1/80</span><span>Chế độ học</span></div><div class="progress"><span id="studyBar"></span></div>
+    <div class="question-top"><span class="number" id="studyNum">CÂU 1</span><span class="tag">TỰ KIỂM TRA</span></div>
+    <h2 class="question" id="studyQ"></h2><div class="options" id="studyOptions"></div>
+    <div class="feedback" id="studyFeedback"></div>
+    <div class="actions"><button class="btn light" id="studyPrev">← Trước</button><button class="btn" id="reveal">Hiện đáp án</button><button class="btn primary" id="studyNext">Tiếp →</button></div>
+   </div>
+   <div id="wrongView" class="hidden"><h2 class="mode-title">Những câu cần ôn lại</h2><p class="muted">Các câu bạn đã chọn sai trong những lần luyện trước.</p><div id="wrongContent"></div></div>
+   <div id="allView" class="hidden"><h2 class="mode-title">80 câu hỏi trong tài liệu</h2><p class="muted">Chọn một câu để xem và tự kiểm tra đáp án.</p><div class="searchrow"><input id="search" class="field" placeholder="Tìm nội dung câu hỏi..."></div><div class="q-list" id="allList"></div></div>
+  </section>
+  <aside class="side">
+   <div class="sidecard"><h3>📊 Tiến độ của bạn</h3><div class="stat"><span>Tổng số câu</span><strong>80</strong></div><div class="stat"><span>Đã làm đúng</span><strong id="totalCorrect">0</strong></div><div class="stat"><span>Câu cần ôn</span><strong id="wrongTotal">0</strong></div></div>
+   <div class="sidecard"><h3>💡 Mẹo ôn tập</h3><p class="muted" style="margin:0">Làm thử trước khi xem đáp án. Với câu sai, hãy đọc lại câu hỏi và thử làm lại sau một lượt ôn.</p></div>
+   <div class="sidecard"><h3>📌 Phạm vi tài liệu</h3><p class="muted" style="margin:0">80 câu trắc nghiệm – phần I trong PDF “Ôn tập Kinh tế chính trị Mác-Lênin (2026–2027)”.</p></div>
+  </aside>
+ </div>
+</main>
+<footer>Được tạo để hỗ trợ ôn tập cá nhân · Dữ liệu tiến độ lưu trên trình duyệt của bạn</footer>
+<script>
+const QUESTIONS = [{"n": 1, "q": "Đối tượng nghiên cứu của Kinh tế chính trị Mác-Lênin là gì?", "opts": ["Sản xuất của cải vật chất", "Quan hệ xã hội giữa người với người", "Quan hệ xã hội của sản xuất và trao đổi trong sự liên hệ biện chứng với trình độ phát triển của LLSX và kiến trúc thượng tầng(dài nhất)", "Quá trình sản xuất, phân phối, trao đổi, tiêu dùng"], "a": "C"}, {"n": 2, "q": "Thuật ngữ “kinh tế chính trị” được sử dụng lần đầu tiên vào năm nào?", "opts": ["1612", "1615", "1614", "1618"], "a": "B"}, {"n": 3, "q": "Giá trị hàng hóa được quyết định bởi yếu tố nào?", "opts": ["Sự khan hiếm hàng hóa", "Sự hao phí sức lao động của con người", "Lao động trừu tượng của người sản xuất kết tinh trong hàng hóa", "Công dụng của hàng hóa"], "a": "C"}, {"n": 4, "q": "Giá trị sử dụng của hàng hóa là gì?", "opts": ["Là tính chất sẵn có của hàng hóa", "Là phạm trù lịch sử của hàng hóa", "Là công dụng của hàng hóa có thể thỏa mãn nhu cầu nào đó của con người", "Là thuộc tính tự nhiên của hàng hóa có thể thỏa mãn nhu cầu nào đó của con người"], "a": "C"}, {"n": 5, "q": "Hình thức xuất khẩu chủ yếu của chủ nghĩa tư bản hiện nay là gì?", "opts": ["Xuất khẩu tư bản kết hợp xuất khẩu hàng hóa", "Đầu tư trực tiếp kết hợp đầu tư gián tiếp", "Đầu tư gián tiếp", "Đầu tư trực tiếp"], "a": "B"}, {"n": 6, "q": "Theo quan điểm của C.Mác, hàng hóa là gì?", "opts": ["Hàng hóa là sản phẩm của lao động để thỏa mãn nhu cầu vật chất và tinh thần của con người.", "Hàng hóa là sản phẩm của lao động có thể thỏa mãn nhu cầu nào đó của con người thông qua trao đổi mua bán.", "Hàng hóa là các sản phẩm có ích và do lao động của người sản xuất làm ra.", "Hàng hóa là do lao động của người sản xuất làm ra"], "a": "B"}, {"n": 7, "q": "Định nghĩa đúng về Tư bản là gì?", "opts": ["Tiền và máy móc thiết bị", "Tiền có khả năng đẻ ra tiền", "Giá trị mang lại giá trị thặng dư bằng cách bóc lột lao động làm thuê", "Công cụ sản xuất và nguyên vật liệu"], "a": "C"}, {"n": 8, "q": "Nền kinh tế tri thức được xem là gì?", "opts": ["Một phương thức sản xuất mới", "Một hình thái kinh tế - xã hội mới", "Một giai đoạn mới của CNTB hiện đại", "Một nấc thang phát triển của lực lượng sản xuất"], "a": "D"}, {"n": 9, "q": "Nhà kinh điển nào sau đây nghiên cứu sâu về CNTB độc quyền?", "opts": ["C. Mác", "C. Mác và Ăngghen", "VI.Lênin", "Ph.Ăngghen"], "a": "C"}, {"n": 10, "q": "Quá trình chuyển đổi nền sản xuất xã hội từ sử dụng sức lao động thủ công là chính sang sử dụng một cách phổ biến sức lao động với công nghệ, phương tiện, phương pháp tiên tiến hiện đại nhằm tạo ra năng suất lao động xã hội cao gọi là gì?", "opts": ["Công nghiệp hóa", "Hiện đại hóa", "Công nghiệp hóa, hiện đại hóa", "Tự động hóa"], "a": "C"}, {"n": 11, "q": "Ai là người đầu tiên đưa ra khái niệm “kinh tế chính trị”?", "opts": ["Antoien Montchretien", "ToMas Mun", "William Petty", "Francois Quesnay"], "a": "A"}, {"n": 12, "q": "Vì sao cạnh tranh không bị thủ tiêu trong giai đoạn chủ nghĩa tư bản độc quyền?", "opts": ["Vì tổ chức độc quyền cạnh tranh với các công ty ngoài độc quyền", "Vì các tổ chức độc quyền cạnh tranh với nhau", "Vì cạnh tranh là quy luật khách quan của kinh tế hàng hóa", "Vì xí nghiệp trong nội bộ tổ chức độc quyền cạnh tranh với nhau"], "a": "C"}, {"n": 13, "q": "Kinh tế- chính trị Mác - Lênin đã kế thừa và phát triển trực tiếp những thành tựu của trường phái kinh tế nào?", "opts": ["Chủ nghĩa trọng thương", "Chủ nghĩa trọng nông", "Kinh tế chính trị cổ điển Anh", "Kinh tế- chính trị tầm thường"], "a": "C"}, {"n": 14, "q": "Điều kiện ra đời và tồn tại của sản xuất hàng hoá là gì?", "opts": ["Có sự phân công lao động xã hội và sự tách biệt về mặt kinh tế của chủ thể sản xuất", "Có sự phân công lao động và sự tách biệt tương đối về kinh tế của chủ thể sản xuất", "Có sự phân công lao động cá biệt và tư hữu về tư liệu sản xuất", "Có sự phân công lao động xã hội và công hữu về tư liệu sản xuất"], "a": "A"}, {"n": 15, "q": "Phương thức phát triển tốt nhất của các nước đang phát triển và kém phát triển trong xu thế toàn cầu hóa là gì?", "opts": ["Bảo hộ mậu dịch trong nước", "Hội nhập kinh tế quốc tế", "Hợp tác kinh tế với các nước có chung hệ thống chính trị", "Hợp tác với các nước trong khu vực"], "a": "C"}, {"n": 16, "q": "Quy luật giá trị yêu cầu việc sản xuất và trao đổi hàng hóa phải được tiến hành dựa trên cơ sở nào?", "opts": ["Hao phí lao động cá biệt", "Hao phí lao động xã hội cần thiết", "Hao phí thời gian lao động của người sản xuất hàng hóa", "Hao phí lao động quá khứ và lao động sống của người sản xuất."], "a": "B"}, {"n": 17, "q": "Công thức nào là công thức chung của tư bản?", "opts": ["T - H - T’", "T - H - Sức lao động", "H - T - H", "H - Sức lao động - H’"], "a": "A"}, {"n": 18, "q": "Giá trị thặng dư là gì?", "opts": ["Lợi nhuận thu được của người sản xuất kinh doanh", "Giá trị của tư bản tự tăng lên", "Phần giá trị mới dôi ra ngoài giá trị sức lao động do công nhân làm thuê tạo ra", "Hiệu số giữa giá trị hàng hóa và chi phí sản xuất"], "a": "C"}, {"n": 19, "q": "Mô hình kinh tế khái quát trong thời kỳ quá độ lên CNXH ở nước ta hiện nay là gì?", "opts": ["Kinh tế thị trường có sự quản lý của nhà nước", "Kinh tế nhiều thành phần theo định hướng XHCN", "Kinh tế nhiều thành phần có sự quản lý của nhà nước", "Kinh tế thị trường định hướng XHCN"], "a": "D"}, {"n": 20, "q": "Đặc trưng của cuộc cách mạng công nghiệp lần thứ tư (4.0) là gì?", "opts": ["Sử dụng năng lượng nước và hơi nước để cơ khí hóa sản xuất", "Sử dụng công nghệ thông tin và máy tính để tự động hóa sản xuất", "Liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả", "Sử dụng năng lượng điện để tạo dây chuyền sản xuất hàng loạt"], "a": "C"}, {"n": 21, "q": "Ai là người phát hiện ra tính chất hai mặt của lao động sản xuất hàng hoá?", "opts": ["A.Smith", "D.Ricardo", "C.Mác", "Ph. Ăng ghen"], "a": "C"}, {"n": 22, "q": "Học thuyết kinh tế nào của C.Mác được coi là “hòn đá tảng”?", "opts": ["Học thuyết giá trị", "Học thuyết giá trị thặng dư", "Học thuyết tích lũy tư bản", "Học thuyết tái sản xuấ tư bản xã hội"], "a": "B"}, {"n": 23, "q": "Câu trả lời nào “không đúng” khi nói về kinh tế thị trường?", "opts": ["Đối lập với kinh tế tự nhiên", "Đối lập với các chế độ xã hội", "Là thành tựu chung của nhân loại", "Phát triển mạnh nhất trong xã hội CNTB"], "a": "B"}, {"n": 24, "q": "Kết quả cạnh tranh giữa các tổ chức độc quyền trong cùng một ngành là?", "opts": ["Mở rộng quy mô sản xuất của các tổ chức độc quyền", "Sự thỏa hiệp hoặc phá sản của một tổ chức độc quyền", "Tăng cường hợp tác giữa các tổ chức độc quyền", "Tăng cường ứng dụng khoa học công nghệ vào sản xuất"], "a": "B"}, {"n": 25, "q": "Khi hàng hóa bán đúng giá trị thì mối quan hệ giữa m và p là gì ?", "opts": ["p=m", "p>m", "p<m", "p=0"], "a": "A"}, {"n": 26, "q": "Nhân tố nào dưới đây không ảnh hưởng đến tỷ suất lợi nhuận?", "opts": ["Tỷ suất giá trị thặng dư", "Cạnh tranh", "Tốc độ chu chuyển của tư bản", "Cấu tạo hữu cơ của tư bản"], "a": "B"}, {"n": 27, "q": "Tư bản bất biến (C) là:", "opts": ["Giá trị của nó chuyển dần vào sản phẩm qua khấu hao", "Giá trị của nó lớn lên trong quá trình sản xuất", "Giá trị của nó không thay đổi và được chuyển sang sản phẩm sau một chu kỳ sản xuất", "Giá trị của nó không biến đổi về lượng trong quá trình sản xuất và được chuyển nguyên vẹn vào giá trị sản phẩm."], "a": "D"}, {"n": 28, "q": "Tiền lương tư bản chủ nghĩa được hiểu là gì ?", "opts": ["Giá trị của lao động", "Sự trả công lao động", "Giá cả của sức lao động", "Giá trị sức lao động"], "a": "C"}, {"n": 29, "q": "Hiểu như thế nào về phương pháp sản xuất giá trị thặng dư tuyệt đối?", "opts": ["Kéo dài thời gian của ngày lao động, còn thời gian lao động cần thiết không đổi", "Tiết kiệm chi phí sản xuất", "Sử dụng kỹ thuật tiên tiến, cải tiến tổ chức quản lý", "Nâng cao năng suất lao động"], "a": "A"}, {"n": 30, "q": "Sự ra đời của tư bản tài chính là kết quả của sự phát triển yếu tố nào sau đây?", "opts": ["Độc quyền ngân hàng", "Sự phát triển của thị trường tài chính", "Độc quyền công nghiệp", "Quá trình xâm nhập liên kết độc quyền ngân hàng với độc quyền công nghiệp"], "a": "D"}, {"n": 31, "q": "Nguyên nhân ra đời của CNTB độc quyền là gì?", "opts": ["Do cuộc đấu tranh giai cấp của giai cấp công nhân và nhân dân lao động", "Do sự can thiệp của nhà nước tư sản", "Do tích tụ và tập trung sản xuất dưới tác động của cách mạng khoa học công nghệ", "Do tác động của phân công lao động xã hội"], "a": "C"}, {"n": 32, "q": "Đâu là chức năng cơ bản nhất của tiền?", "opts": ["Chức năng thước đo giá trị", "Chức năng phương tiện lưu thông", "Chức năng phương tiện cất trữ", "Chức năng phương tiện thanh toán"], "a": "A"}, {"n": 33, "q": "Người sáng lập ra chủ nghĩa Mác là ai?", "opts": ["C. Mác", "C.Mác và V.I. Lênin", "C.Mác và Ph.Ăngghen", "C.Mác, Ph.Ăngghen và V.I.Lênin"], "a": "C"}, {"n": 34, "q": "Quan hệ cung cầu thuộc khâu nào của quá trình tái sản xuất xã hội?", "opts": ["Sản xuất và tiêu dùng", "Tiêu dùng", "Trao đổi", "Phân phối và trao đổi"], "a": "A"}, {"n": 35, "q": "Sự khác biệt cơ bản giữa kinh tế thị trường định hướng XHCN với kinh tế thị trường TBCN là gì?", "opts": ["Có sự điều tiết của nhà nước", "Nền kinh tế nhiều thành phần", "Vai trò chủ đạo của kinh tế nhà nước", "Có nhiều hình thức sở hữu tư liệu sản xuất"], "a": "C"}, {"n": 36, "q": "Tư bản bất biến (C) và tư bản khả biến (v) thuộc phạm trù tư bản nào?", "opts": ["Tư bản tiền tệ", "Tư bản sản xuất", "Tư bản hàng hóa", "Tư bản lưu thông"], "a": "B"}, {"n": 37, "q": "Giá trị của hàng hoá được quyết định bởi yếu tố nào?", "opts": ["Sự khan hiếm của hàng hoá", "Sự hao phí sức lao động của con người", "Lao động trừu tượng của người sản xuất kết tinh trong hàng hoá", "Công dụng của hàng hoá"], "a": "C"}, {"n": 38, "q": "Bản chất của CNTB độc quyền nhà nước là gì?", "opts": ["Sự kết hợp giữa tổ chức độc quyền tư nhân và nhà nước tư sản trong 1 có chế thống nhất", "Nhà nước tư sản can thiệp vào nền kinh tế, chi phối độc quyền", "Các tổ chức độc quyền phụ thuộc vào nhà nước", "Sự thỏa hiệp giữa nhà nước và tổ chức độc quyền"], "a": "A"}, {"n": 39, "q": "Chủ thể xuất khẩu tư bản của CNTB ngày nay chủ yếu là ai?", "opts": ["Các tư bản tư nhân", "Các tổ chức độc quyền tư nhân trong một nước", "Các tổ chức độc quyền xuyên quốc gia", "Các tư bản nhà nước"], "a": "C"}, {"n": 40, "q": "Theo quan điểm của C.Mác, cơ cấu giá trị hàng hóa được xác định theo công thức nào?", "opts": ["G = c +( v + p)", "G = c + ( v + m)", "G = v + m", "G = c + v"], "a": "B"}, {"n": 41, "q": "Mô hình công nghiệp hóa cổ điển (nước Anh) bắt đầu từ ngành nào?", "opts": ["Công nghiệp dệt", "Công nghiệp vật liệu xây dựng", "Công nghiệp cơ khí, chế tạo máy", "Công nghiệp chế biến thực phẩm"], "a": "A"}, {"n": 42, "q": "Quan điểm đúng nhất về Kinh tế thị trường là gì?", "opts": ["Do chủ nghĩa tư bản sinh ra", "Có cùng bản chất với kinh tế hàng hóa", "Tồn tại chủ quan trong thời kỳ quá độ lên CNXH", "Là sản phẩm riêng của CNTB"], "a": "B"}, {"n": 43, "q": "Hình thức biểu hiện của quy luật giá trị thặng dư trong giai đoạn chủ nghĩa tư bản tự do cạnh tranh là gì?", "opts": ["Quy luật giá cả sản xuất", "Quy luật giá cả độc quyền", "Quy luật lợi nhuận độc quyền", "Quy luật tỷ suất lợi nhuận bình quân"], "a": "D"}, {"n": 44, "q": "Khi nghiên cứu phương thức sản xuất TBCN, C.Mác bắt đầu từ đâu?", "opts": ["Lưu thông hàng hóa", "Sản xuất của cải vật chất", "Sản xuất hàng hóa giản đơn và hàng hóa", "Sản xuất giá trị thặng dư"], "a": "C"}, {"n": 45, "q": "Quy luật giá trị tồn tại ở riêng ở nền sản xuất nào?", "opts": ["Nền sản xuất tự cung tự cấp", "Nền sản xuất TBCN", "Trong nền sản xuất vật chất nói chung", "Trong nền sản xuất hàng hoá"], "a": "D"}, {"n": 46, "q": "Tỷ suất giá trị thặng dư phản ánh điều gì ?", "opts": ["Trình độ bóc lột của nhà tư bản đối với công nhân làm thuê", "Hiệu quả của tư bản đầu tư", "Chỉ cho nhà tư bản biết nơi đầu tư có lợi nhất", "Quy mô của sự bóc lột"], "a": "A"}, {"n": 47, "q": "Đặc điểm của mô hình công nghiệp hóa của các nước NICs là gì?", "opts": ["Ưu tiên phát triển công nghiệp nhẹ", "Ưu tiên phát triển công nghiệp nặng", "Đẩy mạnh xuất khẩu, thu hút nguồn lực từ bên ngoài để tiến hành CNH", "Đẩy mạnh xuất khẩu, dựa vào nguồn lực trong nước là chính."], "a": "C"}, {"n": 48, "q": "Mục đích của công nghiệp hóa, hiện đại hóa là gì?", "opts": ["Tạo ra năng suất lao động cao hơn", "Tạo ra một thị trường sôi động", "Tạo ra nhiều cơ hội hơn cho người lao động", "Xây dựng cơ cấu xã hội hiện đại"], "a": "A"}, {"n": 49, "q": "Sự phân chia tư bản thành tư bản bất biến và tư bản khả biến là để vạch ra điều gì?", "opts": ["Đặc điểm di chuyển giá trị của từng loại tư bản vào sản phẩm.", "Nguồn gốc của giá trị thặng dư", "Vai trò của lao động quá khứ và lao động sống trong sản xuất tư bản chủ nghĩa.", "Bản chất của quá trình sản xuất giá trị thặng dư"], "a": "B"}, {"n": 50, "q": "Khi cung hàng hóa lớn hơn cầu về hàng hóa thì giá cả hàng hóa sẽ như thế nào so với giá trị hàng hóa?", "opts": ["Giá cả hàng hóa nhỏ hơn giá trị hàng hóa", "Giá cả hàng hóa lớn hơn giá trị hàng hóa", "Giá cả hàng hóa bằng giá trị hàng hóa", "Giá cả hàng hóa không ảnh hưởng bởi giá trị hàng hóa"], "a": "A"}, {"n": 51, "q": "Theo kinh tế chính trị Mác – Lênin, doanh nghiệp hiểu và vận dụng các quy luật kinh tế để làm gì?", "opts": ["Tăng thu nhập bằng lẩn tránh thuế", "Đưa ra chiến lược kinh doanh hiệu quả, phù hợp thị trường", "Bóc lột sức lao động người làm thuê", "Độc quyền kinh doanh"], "a": "B"}, {"n": 52, "q": "Trong quan hệ sản xuất tư bản chủ nghĩa, nhà tư bản thu được giá trị thặng dư từ đâu?", "opts": ["Từ bán hàng hóa trên thị trường cao hơn giá trị", "Từ sức lao động của công nhân", "Từ sự hỗ trợ của nhà nước", "Từ vay vốn ngân hàng"], "a": "B"}, {"n": 53, "q": "Trong hợp đồng thuê mướn sức lao động, nhà tư bản đã làm gì để không vi phạm quy luật trao đổi ngang giá?", "opts": ["Trả lương cao hơn giá trị sức lao động", "Không ký hợp đồng", "Ký hợp đồng thỏa thuận tiền công với công nhân", "Hạ thấp giá trị hàng hóa"], "a": "C"}, {"n": 54, "q": "Tỷ suất giá trị thặng dư (m’) là tỷ số tính theo phần trăm giữa giá trị thặng dư (m) và bộ phận tư bản nào?", "opts": ["Tư bản bất biến (C)", "Tư bản lưu thông", "Tư bản cố định", "Tư bản khả biến (V)"], "a": "D"}, {"n": 55, "q": "Trong công thức chung của tư bản T – H – T’ cho thấy sự vận động của tư bản như thế nào?", "opts": ["Có giới hạn vì chỉ quay một vòng", "Không có giới hạn vì mục đích là sinh lời", "Dừng lại khi đã mua đủ hàng hóa", "Phụ thuộc vào nhu cầu tiêu dùng"], "a": "B"}, {"n": 56, "q": "Hàng hóa sức lao động được gọi là “đặc biệt” vì sao?", "opts": ["Vì chỉ có nhà nước mới bán", "Vì khi sử dụng, nó tạo giá trị mới lớn hơn giá trị bản thân nó", "Vì không có giá trị sử dụng", "Vì chỉ mua được bằng tín dụng"], "a": "B"}, {"n": 57, "q": "Trong công thức M = m’ × V, biến V biểu thị loại tư bản nào?", "opts": ["Tư bản bất biến", "Tư bản khả biến", "Tư bản cố định", "Tư bản lưu thông"], "a": "B"}, {"n": 58, "q": "Trong điều kiện ngày lao động 9 giờ, trong đó 3 giờ là thời gian lao động tất yếu và 6 giờ là thời gian lao động thặng dư, thì tỷ suất giá trị thặng dư bằng bao nhiêu?", "opts": ["100%", "150%", "200%", "250%"], "a": "C"}, {"n": 59, "q": "Tổ chức độc quyền nào mà theo V.I. Lênin, đạt đến mức độ cao nhất về độc quyền cả về sản xuất, tiêu thụ và tài chính, do một ban quản trị thống nhất quản lý?", "opts": ["Cartel", "Syndicate", "Trust", "Consortium"], "a": "C"}, {"n": 60, "q": "Hình thức liên kết nào là sự liên kết giữa các doanh nghiệp cùng ngành?", "opts": ["Liên kết dọc", "Liên kết ngang", "Côngxoocxiom", "Tài phiệt"], "a": "B"}, {"n": 61, "q": "Trong giai đoạn chủ nghĩa tư bản độc quyền, mục đích chính của việc xuất khẩu tư bản là gì?", "opts": ["Thực hiện giá trị của hàng hóa", "Chiếm đoạt giá trị thặng dư và nguồn lợi ở các nước nhập khẩu tư bản", "Mở rộng quan hệ ngoại giao", "Giải quyết vấn đề thất nghiệp trong nước"], "a": "B"}, {"n": 62, "q": "Kinh tế thị trường được hiểu như thế nào?", "opts": ["Giai đoạn thấp của kinh tế hàng hóa", "Trình độ phát triển cao của kinh tế hàng hóa", "Một kiểu kinh tế riêng của chủ nghĩa tư bản", "Một hình thức phân phối sản phẩm"], "a": "B"}, {"n": 63, "q": "Những nước công nghiệp mới (NICs) đầu tiên nào ứng dụng mô hình công nghiệp hóa rút ngắn?", "opts": ["Thái Lan, Malaysia, Lào", "Trung Quốc, Ấn Độ, Việt Nam", "Nhật, Hàn Quốc, Singapore", "Indonesia, Philippines, Campuchia"], "a": "C"}, {"n": 64, "q": "Nhật Bản và các NICs đã đẩy mạnh hoạt động kinh tế nào để phục vụ chiến lược công nghiệp hóa?", "opts": ["Nhập khẩu lương thực", "Xuất khẩu", "Nhập khẩu dịch vụ", "Đóng cửa thị trường"], "a": "B"}, {"n": 65, "q": "Lý luận kinh tế của C.Mác thể hiện tập trung nhất trong tác phẩm nào?", "opts": ["Chính trị học", "Bộ “Tư bản”", "Sự giàu có của các quốc gia", "Nhà nước và cách mạng"], "a": "B"}, {"n": 66, "q": "Chủ nghĩa trọng nông coi nguồn gốc của cải là từ sản xuất nào?", "opts": ["Công nghiệp", "Thương nghiệp", "Nông nghiệp", "Thương mại điện tử"], "a": "C"}, {"n": 67, "q": "", "opts": ["Mác xây dựng hệ thống lý luận kinh tế một cách khoa học, toàn diện về nền sản xuất nào?", "Nền sản xuất phong kiến", "Nền sản xuất nô lệ", "Nền sản xuất tư bản chủ nghĩa"], "a": "C"}, {"n": 68, "q": "Học thuyết kinh tế của C. Mác vượt lên trên kinh tế chính trị tư sản cổ điển Anh ở điểm nào?", "opts": ["Lần đầu nói về thương mại quốc tế", "Giải thích nguồn gốc giá trị thặng dư", "Loại bỏ hoàn toàn lý luận giá trị lao động", "Phủ nhận cạnh tranh"], "a": "B"}, {"n": 69, "q": "Lênin bổ sung phát triển các học thuyết của C.Mác chủ yếu bằng việc phân tích nội dung gì?", "opts": ["Sự ra đời của tiền", "Bản chất của chủ nghĩa tư bản độc quyền và độc quyền nhà nước", "Sự phát triển của nông nghiệp", "Chính sách thuế quan"], "a": "B"}, {"n": 70, "q": "Mục đích nghiên cứu cao nhất của Kinh tế chính trị Mác-Lênin là gì?", "opts": ["Tìm ra những mối liên hệ và sự lệ thuộc bên trong của các hiện tượng kinh tế.", "Phát hiện ra các quy luật kinh tế chi phối quan hệ giữa người với người trong sản xuất và trao đổi.", "Nghiên cứu bản thân của cải vật chất, nguồn gốc sự giàu có của xã hội", "Hình thành các phạm trù và khái niệm như hàng hoá, tiền tệ."], "a": "B"}, {"n": 71, "q": "Bí mật của giá trị thặng dư nằm ở việc nhà tư bản làm gì?", "opts": ["Bán hàng hóa với giá cao hơn", "Mua được hàng hóa đặc biệt – sức lao động", "Giảm giá trị hàng hóa", "Giảm chi phí nguyên liệu"], "a": "B"}, {"n": 72, "q": "Khi sử dụng hàng hóa sức lao động, điều đặc biệt là gì?", "opts": ["Giá trị của hàng hóa sức lao động mất đi", "Hàng hóa sức lao động chỉ tạo ra giá trị đúng bằng bản thân nó", "Hàng hóa sức lao động tạo ra giá trị mới lớn hơn giá trị bản thân nó", "Hàng hóa sức lao động không tạo ra giá trị nào"], "a": "C"}, {"n": 73, "q": "Khi tích tụ và tập trung sản xuất đạt tới mức độ nhất định thì sẽ dễ dẫn đến hình thành hình thức nào trên thị trường?", "opts": ["Cạnh tranh hoàn hảo", "Hàng hóa khan hiếm", "Độc quyền", "Thất nghiệp"], "a": "C"}, {"n": 74, "q": "Trong các tình huống sau, tình huống nào phản ánh cạnh tranh trong nội bộ tổ chức độc quyền?", "opts": ["Tập đoàn A mua lại doanh nghiệp nhỏ B ngoài độc quyền", "Hai tập đoàn độc quyền A và C cùng ngành xi măng thỏa thuận chia thị trường", "Công ty thành viên X trong tập đoàn độc quyền tìm cách mua thêm cổ phần để trở thành cổ đông kiểm soát", "Doanh nghiệp nhỏ D bị các doanh nghiệp độc quyền chèn ép nguồn nguyên liệu"], "a": "C"}, {"n": 75, "q": "Tại sao người tiêu dùng có thể bị thiệt hại khi doanh nghiệp lạm dụng vị thế độc quyền?", "opts": ["Vì hàng hóa luôn thiếu chất lượng", "Vì giá bị áp đặt ở mức cao, lựa chọn ít", "Vì không được mua hàng", "Vì phải tự sản xuất hàng hóa"], "a": "B"}, {"n": 76, "q": "Mô hình kinh tế thị trường ở Trung Quốc là mô hình gì?", "opts": ["Kinh tế thị trường tự do mới.", "Kinh tế thị trường xã hội.", "Kinh tế thị trường XHCN.", "Kinh tế thị trường hỗn hợp."], "a": "C"}, {"n": 77, "q": "Mục tiêu trực tiếp của CNH, HĐH là tạo ra gì?", "opts": ["Thị trường tiêu dùng lớn", "Năng suất lao động xã hội cao", "Lợi nhuận tối đa cho doanh nghiệp", "Tốc độ đô thị hóa nhanh"], "a": "B"}, {"n": 78, "q": "Hội nhập kinh tế quốc tế của một quốc gia là quá trình gì?", "opts": ["Tách rời nền kinh tế khỏi thế giới để tự chủ", "Gắn kết nền kinh tế quốc gia với kinh tế thế giới", "Chỉ xuất khẩu hàng hóa ra nước ngoài", "Chỉ ký kết các hiệp định quân sự"], "a": "B"}, {"n": 79, "q": "Nguyên nhân trực tiếp nào dẫn đến việc các tổ chức độc quyền có khả năng định ra giá cả độc quyền?", "opts": ["Sự phát triển của khoa học kỹ thuật", "Nắm giữ địa vị thống trị trong sản xuất và lưu thông", "Sự hình thành của tư bản tài chính", "Sự dư thừa tư bản tương đối"], "a": "B"}, {"n": 80, "q": "Theo V.I. Lênin, hình thức độc quyền nào ở Đức chủ yếu là thỏa thuận về thương nghiệp và kém ổn định nhất?", "opts": ["Trust", "Cartel", "Syndicate", "Côngxoocxiom II. CÂU HỎI TRẢ LỜI NGẮN"], "a": "B"}];
+const letters=["A","B","C","D"];
+let tab="quiz", run=[], index=0, picks={}, studyIndex=0, revealed=false, studyAnswers={}, studyChecked={};
+const $=id=>document.getElementById(id);
+const wrongSet=()=>{try{return JSON.parse(localStorage.getItem("ktct_wrong")||"[]")}catch(e){return []}};
+const stats=()=>{try{return JSON.parse(localStorage.getItem("ktct_stats")||'{"correct":0,"attempts":0}')}catch(e){return {correct:0,attempts:0}}};
+function saveWrong(ids){localStorage.setItem("ktct_wrong",JSON.stringify([...new Set(ids)]))}
+function updateStats(){ $("totalCorrect").textContent=stats().correct; $("wrongTotal").textContent=wrongSet().length; }
+function showTab(t){
+ tab=t; document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ ["quiz","study","wrong","all"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==t));
+ if(t==="wrong")renderWrong(); if(t==="all")renderAll();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function startQuiz(){
+ const count=+$("count").value; run=[...QUESTIONS]; if($("shuffle").value==="yes")run.sort(()=>Math.random()-.5); run=run.slice(0,count);
+ index=0;picks={};$("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuiz();
+}
+$("start").onclick=startQuiz;
+function renderQuiz(){
+ const q=run[index];$("progressText").textContent=`Câu ${index+1}/${run.length}`;$("answeredText").textContent=`Đã trả lời ${Object.keys(picks).length}`;
+ $("progressBar").style.width=((index+1)/run.length*100)+"%";$("qNum").textContent=`CÂU ${q.n}`;$("qText").textContent=q.q;
+ const opts=$("options");opts.innerHTML="";
+ const picked=picks[q.n];
+ q.opts.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  if(picked){
+   if(letters[i]===q.a)b.classList.add("correct");
+   if(letters[i]===picked && picked!==q.a)b.classList.add("wrong");
+   b.disabled=true;
+  }else{
+   b.onclick=()=>{
+    picks[q.n]=letters[i];
+    renderQuiz();
+    setTimeout(()=>{
+     if(run[index]?.n===q.n && picks[q.n]===letters[i]){
+      if(index<run.length-1){index++;renderQuiz();}
+      else finishQuiz();
+     }
+    },850);
+   };
+  }
+  b.innerHTML=`<span class="letter">${letters[i]}</span><span></span>`;
+  b.lastChild.textContent=o;
+  opts.appendChild(b);
+ });
+ const feedback=$("feedback");
+ if(picked){
+  feedback.className="feedback show "+(picked===q.a?"good":"bad");
+  feedback.textContent=picked===q.a?"✓ Chính xác! Bạn đã chọn đúng đáp án.":`✗ Chưa chính xác. Đáp án đúng là ${q.a}.`;
+ }else{
+  feedback.className="feedback";
+  feedback.textContent="";
+ }
+ $("prev").disabled=index===0;$("next").textContent=index===run.length-1?"Nộp bài":"Câu tiếp theo →";
+}
+$("prev").onclick=()=>{if(index>0){index--;renderQuiz()}};
+$("next").onclick=()=>{if(index<run.length-1){index++;renderQuiz()}else finishQuiz()};
+function finishQuiz(){
+ const unanswered=run.filter(q=>!picks[q.n]); if(unanswered.length && !confirm(`Bạn còn ${unanswered.length} câu chưa trả lời. Vẫn nộp bài?`))return;
+ let correct=0,wrong=wrongSet();run.forEach(q=>{if(picks[q.n]===q.a)correct++;else wrong.push(q.n)});
+ saveWrong(wrong);let s=stats();s.correct+=correct;s.attempts+=run.length;localStorage.setItem("ktct_stats",JSON.stringify(s));updateStats();
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const percent=Math.round(correct/run.length*100);
+ $("result").innerHTML=`<div class="result"><div class="score">${correct}/${run.length}</div><h2>${percent>=80?"Làm tốt lắm! 🌸":percent>=50?"Bạn đang tiến bộ!":"Cùng ôn lại nhé!"}</h2><p>Bạn trả lời đúng ${percent}% số câu trong lượt này.</p><button class="btn primary" id="retryWrong">Luyện lại câu sai</button> <button class="btn light" id="again">Làm lượt mới</button></div><div class="review-list">${run.map(q=>`<div class="review-item"><b>Câu ${q.n}. ${escapeHtml(q.q)}</b><small>${picks[q.n]===q.a?"✓ Đúng":`✗ Bạn chọn ${picks[q.n]||"chưa chọn"} · Đáp án: ${q.a}`}</small><div class="options" style="margin-top:10px">${q.opts.map((o,i)=>`<div class="option ${letters[i]===q.a?"correct":(picks[q.n]===letters[i]?"wrong":"")}" style="cursor:default"><span class="letter">${letters[i]}</span><span>${escapeHtml(o)}</span></div>`).join("")}</div></div>`).join("")}</div>`;
+ $("retryWrong").onclick=()=>startWrongQuiz();$("again").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden")};
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startWrongQuiz(){
+ const ids=wrongSet();run=QUESTIONS.filter(q=>ids.includes(q.n));if(!run.length){alert("Bạn chưa có câu sai để luyện lại.");return}
+ picks={};index=0;showTab("quiz");$("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuiz();
+}
+function renderStudy(){
+ const q=QUESTIONS[studyIndex];
+ $("studyCount").textContent=`Câu ${studyIndex+1}/80`;
+ $("studyBar").style.width=((studyIndex+1)/80*100)+"%";
+ $("studyNum").textContent=`CÂU ${q.n}`;
+ $("studyQ").textContent=q.q;
+ const box=$("studyOptions");box.innerHTML="";
+ q.opts.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  if(studyAnswers[q.n]===i)b.classList.add("selected");
+  if(studyChecked[q.n]&&i===letters.indexOf(q.a))b.classList.add("correct");
+  if(studyChecked[q.n]&&studyAnswers[q.n]===i&&i!==letters.indexOf(q.a))b.classList.add("wrong");
+  b.innerHTML=`<span class="letter">${letters[i]}</span><span></span>`;
+  b.lastChild.textContent=o;
+  b.onclick=()=>{
+   if(studyChecked[q.n])return;
+   studyAnswers[q.n]=i;studyChecked[q.n]=true;renderStudy();
+   const fb=$("studyFeedback");
+   fb.className="feedback show "+(letters[i]===q.a?"good":"bad");
+   fb.textContent=letters[i]===q.a
+    ?"Chính xác! Đây là đáp án được đánh dấu trong tài liệu."
+    :`Chưa đúng. Đáp án theo tài liệu: ${q.a}. ${q.opts[letters.indexOf(q.a)]}`;
+  };
+  box.appendChild(b);
+ });
+ const fb=$("studyFeedback");
+ if(studyChecked[q.n]){
+  const picked=studyAnswers[q.n];
+  fb.className="feedback show "+(picked===letters.indexOf(q.a)?"good":"bad");
+  fb.textContent=picked===undefined
+   ?`Đáp án: ${q.a}. ${q.opts[letters.indexOf(q.a)]}`
+   :picked===letters.indexOf(q.a)
+    ?"Chính xác! Đây là đáp án được đánh dấu trong tài liệu."
+    :`Chưa đúng. Đáp án theo tài liệu: ${q.a}. ${q.opts[letters.indexOf(q.a)]}`;
+ }else{fb.className="feedback";fb.textContent=""}
+ $("reveal").textContent=studyChecked[q.n]?"Đã hiện đáp án":"Hiện đáp án";
+}
+$("studyPrev").onclick=()=>{studyIndex=Math.max(0,studyIndex-1);renderStudy()};$("studyNext").onclick=()=>{studyIndex=Math.min(79,studyIndex+1);renderStudy()};
+$("reveal").onclick=()=>{const q=QUESTIONS[studyIndex];studyChecked[q.n]=true;delete studyAnswers[q.n];renderStudy()};
+function renderWrong(){
+ const ids=wrongSet(),box=$("wrongContent");if(!ids.length){box.innerHTML='<div class="startbox"><div class="bigicon">🌟</div><h3>Chưa có câu sai</h3><p>Khi làm bài có câu trả lời chưa đúng, câu đó sẽ xuất hiện ở đây để bạn ôn lại.</p><button class="btn primary" onclick="showTab(&quot;quiz&quot;)">Bắt đầu luyện</button></div>';return}
+ box.innerHTML=`<div class="muted">${ids.length} câu cần ôn</div><div class="q-list" style="margin-top:12px">${ids.map(n=>{const q=QUESTIONS.find(x=>x.n===n);return `<button class="q-item" onclick="studyIndex=${n-1};showTab('study');renderStudy()">Câu ${n}. ${escapeHtml(q.q)}<small>Đáp án: ${q.a} · Nhấn để ôn lại</small></button>`}).join("")}</div><button class="btn primary" style="margin-top:14px" onclick="startWrongQuiz()">Luyện các câu này</button> <button class="btn light" style="margin-top:14px" onclick="if(confirm('Xóa danh sách câu sai?')){saveWrong([]);updateStats();renderWrong()}">Xóa danh sách</button>`;
+}
+function renderAll(){
+ const term=($("search").value||"").toLowerCase();$("allList").innerHTML=QUESTIONS.filter(q=>(q.q+" "+q.opts.join(" ")).toLowerCase().includes(term)).map(q=>`<button class="q-item" onclick="studyIndex=${q.n-1};showTab('study');renderStudy()">Câu ${q.n}. ${escapeHtml(q.q)}<small>4 phương án · Nhấn để học</small></button>`).join("");
+}
+$("search").oninput=renderAll;
+renderStudy();updateStats();
+</script>
+</body></html>
